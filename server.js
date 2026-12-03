@@ -1,3 +1,7 @@
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
 function studentAverage(student) {
     let arr = Object.values(student.marks);
     if (arr.length === 0) return 0;
@@ -24,6 +28,45 @@ function classAverage(students) {
 
     return (sum / students.length);
 }
+
+const students = [
+    { name: "Aarav", marks: { maths: 85, physics: 86, chemistry: 85 } },
+    { name: "Diya", marks: { maths: 70, physics: 73, chemistry: 75 } },
+    { name: "Rohan", marks: { maths: 55, physics: 58, chemistry: 60 } },
+    { name: "Sneha", marks: { maths: 84, physics: 85, chemistry: 84 } },
+    { name: "Karthik", marks: { maths: 65, physics: 67, chemistry: 68 } },
+    { name: "Meera", marks: { maths: 93, physics: 94, chemistry: 94 } },
+    { name: "Vikram", marks: { maths: 50, physics: 53, chemistry: 55 } },
+    { name: "Ananya", marks: { maths: 76, physics: 78, chemistry: 78 } },
+    { name: "Imran", marks: { maths: 80, physics: 81, chemistry: 80 } },
+    { name: "Tanvi", marks: { maths: 42, physics: 44, chemistry: 46 } }
+];
+
+app.get('/students', (req, res) =>  {
+    let avgs = [];
+
+    for (let index = 0; index < students.length; index++) {
+        const element = students[index];
+        avgs.push({name: element.name, average: Number(studentAverage(element).toFixed(2))});
+    }
+
+    res.json(avgs);
+});
+
+app.get('/students/:id', (req, res) => {
+    const id = req.params.id;
+
+    if (id <= students.length) {
+        res.json({name: students[id-1].name, average: Number(studentAverage(students[id-1]).toFixed(2))});
+        return;
+    }
+
+    res.json('404 student id not found');
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
 const test = { name: "Test", marks: { maths: 90, physics: 80, programming: 70, chemistry: 45 } };
 console.log(studentAverage(test));
