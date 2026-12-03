@@ -30,20 +30,47 @@ function classAverage(students) {
 }
 
 const students = [
-    { name: "Aarav", marks: { maths: 85, physics: 86, chemistry: 85 } },
-    { name: "Diya", marks: { maths: 70, physics: 73, chemistry: 75 } },
-    { name: "Rohan", marks: { maths: 55, physics: 58, chemistry: 60 } },
-    { name: "Sneha", marks: { maths: 84, physics: 85, chemistry: 84 } },
-    { name: "Karthik", marks: { maths: 65, physics: 67, chemistry: 68 } },
-    { name: "Meera", marks: { maths: 93, physics: 94, chemistry: 94 } },
-    { name: "Vikram", marks: { maths: 50, physics: 53, chemistry: 55 } },
-    { name: "Ananya", marks: { maths: 76, physics: 78, chemistry: 78 } },
-    { name: "Imran", marks: { maths: 80, physics: 81, chemistry: 80 } },
-    { name: "Tanvi", marks: { maths: 42, physics: 44, chemistry: 46 } }
+ { id: 1, name: "Aarav", branch: "CSE",
+ marks: { maths: 88, physics: 76, programming: 92 },
+ hobbies: ["chess", "cycling"] },
+ { id: 2, name: "Diya", branch: "ECE",
+ marks: { maths: 72, physics: 81, programming: 65 },
+ hobbies: ["painting", "reading"] },
+ { id: 3, name: "Rohan", branch: "CSE",
+ marks: { maths: 55, physics: 48, programming: 70 },
+ hobbies: ["football", "gaming"] },
+ { id: 4, name: "Sneha", branch: "MECH",
+ marks: { maths: 91, physics: 84, programming: 78 },
+ hobbies: ["badminton", "music"] },
+ { id: 5, name: "Karthik", branch: "ECE",
+ marks: { maths: 67, physics: 59, programming: 74 },
+ hobbies: ["photography"] },
+ { id: 6, name: "Meera", branch: "CSE",
+ marks: { maths: 95, physics: 89, programming: 97 },
+ hobbies: ["coding", "trekking", "reading"] },
+ { id: 7, name: "Vikram", branch: "MECH",
+ marks: { maths: 45, physics: 62, programming: 51 },
+ hobbies: ["cricket", "gaming"] },
+ { id: 8, name: "Ananya", branch: "META",
+ marks: { maths: 78, physics: 85, programming: 69 },
+ hobbies: ["dancing", "baking"] },
+ { id: 9, name: "Imran", branch: "ECE",
+ marks: { maths: 83, physics: 70, programming: 88 },
+ hobbies: ["guitar", "cycling"] },
+ { id: 10, name: "Tanvi", branch: "META",
+ marks: { maths: 60, physics: 0, programming: 72 },
+ hobbies: [] },
 ];
 
 app.get('/students', (req, res) =>  {
     let avgs = [];
+    const branch = req.query.branch;
+
+    if (branch) {
+        branchwise = students.filter(student => student.branch === branch);
+        res.json(branchwise);
+        return;
+    }
 
     for (let index = 0; index < students.length; index++) {
         const element = students[index];
@@ -71,8 +98,6 @@ app.get('/students/top', (req, res) => {  //got TypeError
         average: Number(studentAverage(students[id-1]).toFixed(2))
     });
 });
-
-//'top' will be read as id if /students/top is below /students/:id so we put specific routes above dynamic routes
 
 app.get('/students/:id', (req, res) => {
     const id = req.params.id;
