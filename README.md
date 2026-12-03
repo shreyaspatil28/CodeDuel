@@ -2,7 +2,7 @@
 
 ## Running
 
-To run the project use the following commands 
+To run the task use the following commands 
 
 `npm init -y`
 
