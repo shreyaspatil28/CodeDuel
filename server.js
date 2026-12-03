@@ -47,7 +47,7 @@ app.get('/students', (req, res) =>  {
 
     for (let index = 0; index < students.length; index++) {
         const element = students[index];
-        avgs.push({name: element.name, average: Number(studentAverage(element).toFixed(2))});
+        avgs.push({ name: element.name, average: Number(studentAverage(element).toFixed(2)) });
     }
 
     res.json(avgs);
@@ -57,11 +57,15 @@ app.get('/students/:id', (req, res) => {
     const id = req.params.id;
 
     if (id <= students.length) {
-        res.json({name: students[id-1].name, average: Number(studentAverage(students[id-1]).toFixed(2))});
+        res.json({ name: students[id-1].name, average: Number(studentAverage(students[id-1]).toFixed(2)) });
         return;
     }
 
     res.json('404 student id not found');
+});
+
+app.get('/stats', (req, res) => {
+    res.json({ classAverage: Number(classAverage(students).toFixed(2))});
 });
 
 app.listen(PORT, () => {
