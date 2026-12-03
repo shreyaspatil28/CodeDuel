@@ -53,10 +53,31 @@ app.get('/students', (req, res) =>  {
     res.json(avgs);
 });
 
+app.get('/students/top', (req, res) => {  //got TypeError
+    let id = 1;
+    let avg = studentAverage(students[id-1]);
+
+    for (let index = 1; index < students.length; index++) {
+        const element = students[index];
+        
+        if (studentAverage(element) > avg) {
+            id = index+1;
+            avg = studentAverage(students[index]);
+        }
+    }
+
+    res.json({
+        name: students[id-1].name,
+        average: Number(studentAverage(students[id-1]).toFixed(2))
+    });
+});
+
+//'top' will be read as id if /students/top is below /students/:id so we put specific routes above dynamic routes
+
 app.get('/students/:id', (req, res) => {
     const id = req.params.id;
 
-    if (id <= students.length) {
+    if (id >= 1 && id <= students.length) {
         res.json({ name: students[id-1].name, average: Number(studentAverage(students[id-1]).toFixed(2)) });
         return;
     }
