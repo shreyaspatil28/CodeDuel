@@ -26,4 +26,4 @@ Then open the required links starting with `https://localhost`
 
 When the functions call student and student length is zero then while calculating average it will become division by zero so made a edge case condition for that
 
-TypeError occurred for `GET /students/top` as I had mistakenly used `students[id]` instead of `students[id-1`.
+TypeError occurred for `GET /students/top` as I had mistakenly used `students[id]` instead of `students[id-1]`.
