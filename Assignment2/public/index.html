@@ -1,0 +1,52 @@
+<h1>Socket Lab</h1>
+<h2 id="welcome"></h2>
+<div>
+ <input id="text" placeholder="text to shout" />
+ <button id="shoutBtn">shout</button>
+</div>
+<div>
+ <input id="a" type="number" /> +
+ <input id="b" type="number" />
+ <button id="addBtn">add</button>
+</div>
+<pre id="log"></pre>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+ const socket = io();
+ const log = document.getElementById("log");
+ const print = (line) => {
+ log.textContent += line + "\n";
+ };
+ // TODO Task 1: listen for "welcome" and print the message
+ socket.on('welcome', (message) => {
+    document.getElementById('welcome').textContent = message;
+ });
+
+ // TODO Task 2: on click, emit "shout"; listen for "shouted" and print it
+ document.getElementById('shoutBtn').addEventListener('click', () => {
+    const message = document.getElementById('text').value;
+    socket.emit('shout', message);
+ });
+
+ socket.on('shouted', (message) => {
+    print(message);
+ });
+
+ // TODO Task 3: on click, emit "add"; listen for "result" and "bad_input"
+ document.getElementById('addBtn').addEventListener('click', () => {
+    const aRaw = document.getElementById('a').value;
+    const bRaw = document.getElementById('b').value;
+    const a = aRaw === "" ? NaN : Number(aRaw);
+    const b = bRaw === "" ? NaN : Number(bRaw);
+
+    socket.emit('add', ({a, b}));
+ });
+
+ socket.on('result', (sum) => {
+    print(`Sum: ${sum}`);
+ });
+ socket.on('bad_input', (message) => {
+    print(message);
+ });
+
+</script>
