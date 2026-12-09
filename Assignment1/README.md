@@ -1,5 +1,3 @@
-# CodeDuel
-
 ## Running
 
 To run the task use the following commands 
